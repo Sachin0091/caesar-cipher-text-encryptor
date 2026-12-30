@@ -14,6 +14,8 @@ ENGLISH_FREQ_ORDER = "etaoinshrdlcumwfgypbvkjxqz"
 
 
 def shift_char(ch: str, shift: int) -> str:
+    if not ch.isascii():
+        return ch  # accented letters are outside A-Z and could not be restored
     if ch.isupper():
         return chr((ord(ch) - ord("A") + shift) % ALPHABET_SIZE + ord("A"))
     if ch.islower():
